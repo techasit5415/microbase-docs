@@ -38,4 +38,6 @@ Or click **Dry-Run Verify** in **Settings → Application → System Update**.
 ./microbase update --to v0.12.18
 ```
 
-After updating, restart Microbase (`systemctl restart microbase` or re-run `./microbase`) to activate the new version.
+After updating from the **Admin UI**, Microbase automatically performs a graceful shutdown and **self-restarts** in-place (`syscall.Exec` on Linux/macOS with the same PID, or spawning the new binary on Windows), while the Admin UI polls `/health` and reloads automatically once the new version is online.
+
+When updating via CLI, restart Microbase (`systemctl restart microbase` or re-run `./microbase`) to activate the new version.

@@ -36,4 +36,6 @@ Microbase มีระบบ **Self-Updater แบบ Fail-Closed** ใช้ไ
 ./microbase update --to v0.12.18
 ```
 
-เมื่ออัปเดตเสร็จแล้วให้ restart Microbase เพื่อเริ่มใช้งานเวอร์ชันใหม่ (ค่าใน `microbase.conf` และฐานข้อมูลจะไม่ถูกกระทบ)
+เมื่อกดอัปเดตจากหน้า **Admin UI** ระบบจะทำ graceful shutdown และ **Auto Self-Restart** อัตโนมัติ (`syscall.Exec` บน Linux/macOS ใน PID เดิม หรือเปิด binary ใหม่บน Windows) โดยหน้า Admin UI จะคอย poll `/health` และรีโหลดหน้าใหม่ทันทีที่เวอร์ชันใหม่พร้อมใช้งาน
+
+หากอัปเดตผ่าน CLI ให้ restart Microbase เพื่อเริ่มใช้งานเวอร์ชันใหม่ (ค่าใน `microbase.conf` และฐานข้อมูลจะไม่ถูกกระทบ)

@@ -54,6 +54,6 @@ description: "รวม REST API Endpoints ทั้งหมดของ Microb
 | `GET / PUT` | `/api/settings/s3` | ดู/สลับ S3 storage |
 | `GET / PUT` | `/api/settings/mail` | ดู/ตั้งค่า SMTP + `POST /api/settings/mail/test` |
 | `GET / POST / DELETE` | `/api/backups` | จัดการ backup (`POST /api/backups/:name/restore` เพื่อ restore) |
-| `GET / POST / PATCH / DELETE` | `/api/webhooks`, `/api/crons` | จัดการ Webhooks และ Cron Jobs |
+| `GET / POST / PUT / PATCH / DELETE` | `/api/webhooks`, `/api/webhooks/:id/logs`, `/api/crons`, `/api/crons/:id/logs` | จัดการ Webhooks (แก้ไข/ประวัติ/Replay) และ Cron Jobs (HTTP/SQL/Email) |
 | `GET` | `/api/logs` | ดู HTTP request logs |
 | `POST` | `/api/sql` | รัน SQL query โดยตรง |
