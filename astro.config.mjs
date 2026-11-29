@@ -1,10 +1,17 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
+import starlightVersions from 'starlight-versions';
 
 export default defineConfig({
 	site: 'https://microbase.bornzi.com',
 	integrations: [
 		starlight({
+			plugins: [
+				starlightVersions({
+					current: { label: 'v0.13 (Latest)' },
+					versions: [{ slug: '0.12', label: 'v0.12' }],
+				}),
+			],
 			title: 'Microbase',
 			description: 'Single-binary Backend-as-a-Service powered by Go, PostgreSQL + pgvector, and an embedded Svelte 5 Admin UI.',
 			favicon: '/favicon.svg',
