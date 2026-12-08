@@ -17,7 +17,8 @@ S3_SECRET_KEY=your-secret-key
 S3_FORCE_PATH_STYLE=true
 ```
 
-## Thumbnails และ File Tokens
+## Thumbnails, File Tokens และการป้องกัน File BOLA (`v0.14.0+`)
 
-- ย่อรูปอัตโนมัติ: `GET /api/files/:collection/:recordId/:filename?thumb=300x300` (มี limit ป้องกัน image-bomb DoS)
-- สำหรับไฟล์ใน Collection ที่ต้องล็อกอิน ขอ short-lived token ได้ที่ `POST /api/files/token` แล้วแนบ `?token=<FILE_TOKEN>`
+- ย่อรูปอัตโนมัติ: `GET /api/files/:collection/:recordId/:filename?thumb=300x300` (หรือ `GET /api/files/:filename?thumb=300x300`) จำกัดขนาด preset (`32..1024`) เพื่อป้องกัน image-bomb DoS
+- **ตรวจสิทธิ์ระดับ Record (BOLA Protection)**: หากไฟล์ถูกผูกไว้กับ Record ใน Collection ใดๆ ระบบจะบังคับตรวจ `view` API Rule ของ Record นั้นก่อนเปิดไฟล์เสมอ (ป้องกันผู้ใช้คนอื่นเดาชื่อไฟล์เพื่อดาวน์โหลดข้ามบัญชี)
+- สำหรับแท็ก `<img>` / `<video>` หรือลิงก์ดาวน์โหลด ขอ short-lived token (อายุ 2 นาที) ได้ที่ `POST /api/files/token` แล้วแนบ `?token=<FILE_TOKEN>` โดย File Token จะถูกเพิกถอนทันทีหากผู้ใช้เปลี่ยนรหัสผ่านหรือบัญชีถูกลบ

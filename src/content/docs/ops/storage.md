@@ -17,7 +17,8 @@ S3_SECRET_KEY=your-secret-key
 S3_FORCE_PATH_STYLE=true
 ```
 
-## Thumbnails & File Tokens
+## Thumbnails, File Tokens & BOLA Protection (`v0.14.0+`)
 
-- Request resized thumbnails on the fly: `GET /api/files/:collection/:recordId/:filename?thumb=300x300` (enforces pixel & dimension limits to prevent image-bomb DoS).
-- For protected collections, request a short-lived token via `POST /api/files/token` and pass `?token=<FILE_TOKEN>`.
+- Request resized thumbnails on the fly: `GET /api/files/:collection/:recordId/:filename?thumb=300x300` (or `GET /api/files/:filename?thumb=300x300`) — restricted to safe preset dimensions (`32..1024`) to prevent image-bomb DoS.
+- **Record-Level Access Control**: When a file is attached to a collection record, Microbase automatically enforces that record's `view` API rule before streaming the file (preventing cross-user BOLA/IDOR file downloads).
+- For `<img>` / `<video>` tags or direct downloads, request a 2-minute session-bound token via `POST /api/files/token` and pass `?token=<FILE_TOKEN>`. File tokens are immediately invalidated if the user's session is revoked or their account is deleted.

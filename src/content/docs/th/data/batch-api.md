@@ -17,7 +17,8 @@ curl -X POST http://localhost:3000/api/batch \
   }'
 ```
 
-## ความปลอดภัย
+## ความปลอดภัย (`v0.14.0+`)
 
-- อนุญาตเฉพาะ path ภายใน `/api/collections/...` (ป้องกัน path traversal และห้ามเรียกซ้อน `/api/batch`)
-- คงสิทธิ์ผู้ใช้และ Client IP จริงในทุก sub-request
+- อนุญาตเฉพาะ path ภายใน `/api/...` เท่านั้น (ป้องกัน path traversal, บล็อก URL ภายนอก และห้ามเรียกซ้อน `/api/batch`)
+- บังคับใช้ค่า `batch.max_requests` (ค่าเริ่มต้น `50`, สูงสุด `200`) และ `batch.timeout` (วินาที) ตามที่ตั้งไว้ใน **Settings → Application**
+- คงสิทธิ์ผู้ใช้และ Client IP จริงในทุก sub-request ทำให้ระบบ Rate Limit นับจำนวนต่อ sub-request อย่างแม่นยำ

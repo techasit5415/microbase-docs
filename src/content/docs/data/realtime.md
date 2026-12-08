@@ -21,7 +21,8 @@ curl -X POST http://localhost:3000/api/realtime \
   }'
 ```
 
-## Limits & Protection
+## Limits & Protection (`v0.14.0+`)
 
 - Max **20 concurrent SSE connections per IP** and **1,000 global connections** to protect against connection exhaustion.
-- Every delivered event is evaluated against the subscriber's collection `view_rule`.
+- Every delivered event is evaluated against the subscriber's collection `view` API rule, with hidden fields and `password_hash`/`token_key` stripped automatically.
+- Active authenticated SSE streams continuously re-verify session validity (`token_key`) and JWT expiry on heartbeats and before event delivery — rotating a user's password or deleting their account terminates open SSE streams immediately.

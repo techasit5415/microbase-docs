@@ -8,8 +8,11 @@ export default defineConfig({
 		starlight({
 			plugins: [
 				starlightVersions({
-					current: { label: 'v0.13 (Latest)' },
-					versions: [{ slug: '0.12', label: 'v0.12' }],
+					current: { label: 'v0.14 (Latest)' },
+					versions: [
+						{ slug: '0.13', label: 'v0.13' },
+						{ slug: '0.12', label: 'v0.12' },
+					],
 				}),
 			],
 			title: 'Microbase',

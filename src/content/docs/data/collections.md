@@ -25,6 +25,8 @@ Every Collection in Microbase maps directly to a real PostgreSQL table (or `VIEW
 | Relations & Media | `relation`, `file` (single/multi with thumbnails) |
 | AI / Embeddings | `vector` (`pgvector` column with configurable dimensions) |
 
+> **Server-Side Constraint Enforcement (`v0.14.0+`)**: Field constraints configured in your schema — including `required`, `select` option `values` & `max_select`, text/number `min` & `max`, regex `pattern`, `only_int`, and email/URL `only_domains` & `except_domains` — are strictly validated on the Go backend across record `POST`/`PATCH` and auth `/register` endpoints.
+
 ## Creating a Collection via API
 
 ```bash

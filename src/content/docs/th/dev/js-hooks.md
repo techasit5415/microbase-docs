@@ -41,7 +41,7 @@ onRecordAfterUpdateSuccess((e) => {
 }, "bookings");
 ```
 
-- **Routes & Auth Middleware**: `routerAdd(method, path, handler, $apis.requireAuth("users"))` / `$apis.requireSuperuserAuth()`, `e.bindBody(model)`, `e.json(status, data)`, `e.string(status, text)`, `e.auth`, `new DynamicModel({...})`, `new Record(col, data)`
+- **Routes & Auth Middleware (`v0.14.0+` Hardened)**: `routerAdd(method, path, handler, $apis.requireAuth("users"))` ตรวจบังคับว่าโทเค็นต้องมาจาก Auth Collection `"users"` ตรงตามที่ระบุ (Superuser ผ่านได้อัตโนมัติ), `$apis.requireSuperuserAuth()` บังคับตรวจ `role == "superuser"`, และ `e.auth.get("id")` คืนค่า Record ID ของผู้ใช้ทุก Auth Collection อย่างถูกต้อง
 - **HTTP Error Constructors**: `BadRequestError`, `UnauthorizedError`, `ForbiddenError`, `NotFoundError` (ส่ง JSON format `{ status, code, message, data }` แบบ PocketBase SDK)
-- **App & Record Helpers**: `e.app.findCollectionByNameOrId`, `e.app.findFirstRecordByFilter`, `e.app.findRecordsByFilter`, `e.app.save`, `e.app.delete`, `e.record.get(...)`, `e.record.original()`
+- **App, Record & Outbound HTTP Helpers**: `e.app.findCollectionByNameOrId`, `e.app.findFirstRecordByFilter`, `e.app.findRecordsByFilter` (รองรับ `{:param}` แบบ parameterized พร้อมตัวกรองป้องกัน SQL Injection และการเข้าถึงตารางระบบ), `e.app.save`, `e.app.delete`, `e.record.get(...)`, `e.record.original()` และ `$http.send(...)` (ผ่านตัวกรองป้องกัน SSRF ไปยัง Private/Loopback IP โดยอัตโนมัติ)
 - **Hook & Auth Aliases**: `onRecordAfterCreateSuccess`, `onRecordAfterUpdateSuccess`, `onRecordAfterDeleteSuccess`, `cronAdd(id, expr, fn)` รวมถึง `/api/collections/_superusers/auth-with-password` และ `/api/admins/auth-with-password`

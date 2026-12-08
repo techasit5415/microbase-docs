@@ -24,3 +24,5 @@ description: "สร้าง Base, Auth และ View Collections บนตา
 | โครงสร้างและพิกัด | `json`, `geoPoint` |
 | ความสัมพันธ์และไฟล์ | `relation`, `file` (เดี่ยว/หลายไฟล์ พร้อม thumbnail) |
 | AI / Embeddings | `vector` (คอลัมน์ `pgvector` กำหนดจำนวนมิติได้) |
+
+> **การบังคับตรวจเงื่อนไขฟิลด์ฝั่ง Server (`v0.14.0+`)**: ข้อกำหนดของฟิลด์ใน Schema ทุกชนิด เช่น `required`, ตัวเลือก `values` และ `max_select` ของ `select`, ค่าต่ำสุด/สูงสุด (`min`/`max`), รูปแบบ Regex (`pattern`), `only_int`, และโดเมนที่อนุญาต/บล็อก (`only_domains`/`except_domains`) จะถูกตรวจสอบบังคับบนฝั่ง Go Backend เสมอทั้งใน `POST`/`PATCH` records และ `/register`

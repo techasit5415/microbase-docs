@@ -1,0 +1,57 @@
+---
+title: Microbase
+description: Backend-as-a-Service แบบ Single-binary ที่ขับเคลื่อนด้วย Go,
+  PostgreSQL + pgvector และ Admin UI (Svelte 5) ในตัว
+template: splash
+hero:
+  tagline: Backend-as-a-Service แบบไฟล์เดียว (Single-binary) ด้วย Go +
+    PostgreSQL/pgvector + Admin UI (Svelte 5) — ใช้งานง่ายแบบ PocketBase
+    แต่ได้พลังของ PostgreSQL เต็มรูปแบบ
+  actions:
+    - text: เริ่มต้นใช้งาน
+      link: /th/0.13/guides/installation/
+      icon: right-arrow
+    - text: REST API Reference
+      link: /th/0.13/reference/api-reference/
+      variant: secondary
+    - text: GitHub
+      link: https://github.com/techasit5415/microbase
+      icon: external
+      variant: minimal
+slug: th/0.13
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+## ทำไมต้อง Microbase?
+
+<CardGrid stagger>
+  <Card title="Single Binary + Admin UI ในตัว" icon="rocket">
+    ดาวน์โหลดไฟล์ Go binary ตัวเดียวพร้อม Admin Dashboard (Svelte 5) ฝังไว้ที่ <code>/\_/</code> รันครั้งแรกสร้าง <code>microbase.conf</code> พร้อมสุ่ม <code>JWT_SECRET</code> และ <code>ENCRYPTION_KEY</code> ให้อัตโนมัติ
+  </Card>
+
+  <Card title="PostgreSQL + pgvector แท้ๆ" icon="setting">
+    ตาราง PostgreSQL จริง, 17 ชนิดฟิลด์, ค้นหา vector similarity, SQL Console, และระบบ Backup/Restore ด้วย <code>pg_dump</code>/<code>psql</code>
+  </Card>
+
+  <Card title="ปลอดภัยตั้งแต่ค่าเริ่มต้น" icon="approve-check">
+    เข้ารหัส secrets ด้วย AES-256-GCM, <code>HttpOnly; SameSite=Strict</code> cookie + CSRF guard, ล็อกค่าลับผ่าน <code>microbase.conf</code>, อัปเดตตัวเองพร้อมตรวจ SHA-256 + Dry-Run และ API Rules
+  </Card>
+
+  <Card title="Realtime, Auth, S3, Redis และ JS Hooks" icon="puzzle">
+    รองรับ SSE Realtime, JWT/OTP/OAuth2/OIDC, สลับ S3/R2/MinIO และ Redis ได้แบบ live ไม่ต้อง restart, Webhooks, Cron Jobs, Migrations และ Goja JS Hooks
+  </Card>
+</CardGrid>
+
+## เริ่มต้นเร็วใน 2 คำสั่ง
+
+```bash
+# ดึง Docker image ล่าสุด
+docker pull ghcr.io/techasit5415/microbase:latest
+
+# หรือสร้าง microbase.conf บนเครื่องแล้วรันทันที
+sudo ./microbase init-config
+./microbase
+```
+
+จากนั้นเปิด `http://localhost:3000/_/` และกรอก **Setup OTP 8 หลัก** ที่แสดงใน terminal เพื่อสร้างบัญชี Superuser คนแรก

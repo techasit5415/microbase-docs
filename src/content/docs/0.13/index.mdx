@@ -1,0 +1,56 @@
+---
+title: Microbase
+description: Single-binary Backend-as-a-Service powered by Go, PostgreSQL +
+  pgvector, and an embedded Svelte 5 Admin UI.
+template: splash
+hero:
+  tagline: Single-binary BaaS powered by Go, PostgreSQL + pgvector, and an
+    embedded Svelte 5 Admin UI — PocketBase simplicity with PostgreSQL power.
+  actions:
+    - text: Get Started
+      link: /0.13/guides/installation/
+      icon: right-arrow
+    - text: REST API Reference
+      link: /0.13/reference/api-reference/
+      variant: secondary
+    - text: GitHub
+      link: https://github.com/techasit5415/microbase
+      icon: external
+      variant: minimal
+slug: "0.13"
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+## Why Microbase?
+
+<CardGrid stagger>
+  <Card title="Single Binary + Embedded Admin UI" icon="rocket">
+    Compile or download one static Go binary with a full Svelte 5 Admin Dashboard embedded at <code>/\_/</code>. Auto-creates <code>microbase.conf</code> with freshly generated <code>JWT_SECRET</code> and <code>ENCRYPTION_KEY</code> on first run.
+  </Card>
+
+  <Card title="PostgreSQL + pgvector Native" icon="setting">
+    Real PostgreSQL tables, 17 field types, ACID transactions, vector similarity search, dynamic SQL console, and <code>pg_dump</code>/<code>psql</code> backups.
+  </Card>
+
+  <Card title="Hardened by Default" icon="approve-check">
+    AES-256-GCM encryption at rest, <code>HttpOnly; SameSite=Strict</code> admin cookies with CSRF protection, Config-First secrets locking, fail-closed SHA-256 self-updater with dry-run, and expressive API rules.
+  </Card>
+
+  <Card title="Realtime, Auth, S3, Redis & JS Hooks" icon="puzzle">
+    Built-in SSE Realtime, JWT + OTP + OAuth2/OIDC auth, hot-swappable S3/R2/MinIO storage, Redis cache, webhooks, cron jobs, file-based migrations, and Goja JS hooks.
+  </Card>
+</CardGrid>
+
+## Quick Start
+
+```bash
+# Download latest binary or run via Docker
+docker pull ghcr.io/techasit5415/microbase:latest
+
+# Or generate system-wide config and start directly
+sudo ./microbase init-config
+./microbase
+```
+
+Open `http://localhost:3000/_/` and enter the 8-digit **Setup OTP** printed in the server terminal to create your first Superuser.

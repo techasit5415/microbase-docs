@@ -17,7 +17,8 @@ curl -X POST http://localhost:3000/api/batch \
   }'
 ```
 
-## Guardrails
+## Guardrails (`v0.14.0+`)
 
-- Sub-requests are strictly restricted to `/api/collections/...` paths (no path traversal, no nested `/api/batch`).
-- Client IP and authentication context are preserved accurately on every sub-request.
+- Sub-requests are strictly restricted to `/api/...` paths (no path traversal, no external URLs, and no nested `/api/batch`).
+- Respects `batch.max_requests` (default `50`, max `200`) and `batch.timeout` (seconds) configured in **Settings → Application**.
+- Client IP (`RemoteAddr` / Trusted Proxy) and authentication context are preserved on every sub-request, so per-route rate limits apply accurately to each sub-request.

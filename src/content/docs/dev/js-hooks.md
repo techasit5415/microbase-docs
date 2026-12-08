@@ -41,7 +41,7 @@ onRecordAfterUpdateSuccess((e) => {
 }, "bookings");
 ```
 
-- **Routes & Auth Middleware**: `routerAdd(method, path, handler, $apis.requireAuth("users"))` / `$apis.requireSuperuserAuth()`, `e.bindBody(model)`, `e.json(status, data)`, `e.string(status, text)`, `e.auth`, `new DynamicModel({...})`, `new Record(col, data)`.
+- **Routes & Auth Middleware (`v0.14.0+` Hardened)**: `routerAdd(method, path, handler, $apis.requireAuth("users"))` strictly verifies that the caller's token belongs to the `"users"` auth collection (superusers bypass automatically), `$apis.requireSuperuserAuth()` enforces `role == "superuser"`, and `e.auth.get("id")` resolves the authenticated record ID across all auth collections.
 - **HTTP Error Constructors**: `BadRequestError`, `UnauthorizedError`, `ForbiddenError`, `NotFoundError` (returns PocketBase-compatible `{ status, code, message, data }` JSON).
-- **App & Record Helpers**: `e.app.findCollectionByNameOrId`, `e.app.findFirstRecordByFilter`, `e.app.findRecordsByFilter`, `e.app.save`, `e.app.delete`, `e.record.get(...)`, `e.record.original()`.
+- **App, Record & Outbound HTTP Helpers**: `e.app.findCollectionByNameOrId`, `e.app.findFirstRecordByFilter`, `e.app.findRecordsByFilter` (parameterized with `{:param}` placeholders and protected against stacked SQL / comment / `UNION` / system-table injection), `e.app.save`, `e.app.delete`, `e.record.get(...)`, `e.record.original()`, and `$http.send(...)` (protected by the outbound SSRF filter unless `ALLOW_PRIVATE_WEBHOOKS=true` is set).
 - **Hook & Auth Aliases**: `onRecordAfterCreateSuccess`, `onRecordAfterUpdateSuccess`, `onRecordAfterDeleteSuccess`, `cronAdd(id, expr, fn)`, plus `/api/collections/_superusers/auth-with-password` and `/api/admins/auth-with-password`.
